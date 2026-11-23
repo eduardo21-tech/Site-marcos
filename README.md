@@ -1,11 +1,11 @@
 # Marcos Calgaro — Psicologia Clínica
 
-Site institucional de psicologia clínica em React + Vite, com uma direção editorial acolhedora e contemporânea. A nova versão usa a paleta definida para o projeto: `#CFC2B2` (areia), `#59372A` (marrom) e `#FFFDF8` (off-white). A ilustração de cérebro enviada foi incorporada como elemento de marca no cabeçalho, na abertura e na seção Sobre.
+Site institucional de psicologia clínica em React + Vite, com conteúdo em português e identidade visual acolhedora. A paleta usa `#CFC2B2` (areia), `#59372A` (marrom) e `#FFFDF8` (off-white).
 
 ## Rodar localmente
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -16,16 +16,21 @@ npm run build
 npm run preview
 ```
 
+O build gera o bundle do Vite e pré-renderiza o componente React em `dist/index.html`. Assim, o conteúdo principal fica disponível no HTML inicial para buscadores e ferramentas de compartilhamento; no navegador, o React hidrata esse conteúdo para manter as interações.
+
 ## Estrutura
 
-- `src/App.jsx`: conteúdo, navegação, FAQ, formulário e links de contato.
-- `src/styles.css`: identidade visual, componentes e responsividade.
-- `public/brain-mark.png`: imagem enviada para a identidade do site.
-- `public/manus-routes.json`: manifesto da rota principal.
-- `app.config.ts`: metadados da aplicação.
+- `App.jsx`: conteúdo, navegação, FAQ, formulário e links de contato.
+- `main.jsx`: hidratação do HTML pré-renderizado e inicialização em desenvolvimento.
+- `styles.css`: identidade visual, componentes e responsividade.
+- `index.html`: metadados, canonical, Open Graph, Twitter Cards, JSON-LD e preload da foto principal.
+- `scripts/prerender.mjs`: pré-renderização do React para o HTML de produção.
+- `public/robots.txt` e `public/sitemap.xml`: instruções de rastreamento e sitemap.
+- `public/brain-mark.png`: ilustração usada na identidade visual.
+- `public/profile-marcos.webp`: foto otimizada servida aos navegadores compatíveis.
+- `public/profile-marcos-optimized.jpg`: fallback e imagem de compartilhamento social.
+- `app.config.ts`: configuração adicional da aplicação.
 
-O formulário de contato monta uma mensagem e abre o WhatsApp. A localização presencial aponta para uma busca do endereço no Google Maps. Antes de publicar, vale confirmar telefone, e-mail, Instagram, endereço, formações e textos profissionais.
+O formulário de contato monta uma mensagem e abre o WhatsApp. A localização presencial aponta para o endereço no Google Maps. Antes de futuras atualizações, confirme telefone, e-mail, Instagram, endereço, formações e textos profissionais.
 
-## Próximo passo: GitHub
-
-Quando o conteúdo estiver aprovado, o projeto pode ser conectado a um repositório GitHub e receber um primeiro commit com os arquivos de fonte. O diretório `node_modules` e a pasta `dist` não devem ser versionados.
+O deploy é feito pelo GitHub Actions na branch `main`, com publicação no GitHub Pages e domínio personalizado `psicologomarcosc.com`. `node_modules/` e `dist/` não devem ser versionados.

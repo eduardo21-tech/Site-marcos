@@ -110,7 +110,7 @@ function App() {
             <div className="hero-copy">
               <p className="kicker"><span /> Psicologia clínica · Vacaria/RS e online</p>
               <h1>Um lugar para voltar a <em>si.</em></h1>
-              <p className="hero-intro">A terapia pode ser um espaço de pausa, compreensão e movimento. Um encontro cuidadoso com o que você sente e com os caminhos que deseja construir.</p>
+              <p className="hero-intro">Atendimento psicológico presencial em Vacaria/RS e online. A terapia pode ser um espaço de pausa, compreensão e movimento — um encontro cuidadoso com o que você sente e com os caminhos que deseja construir.</p>
               <div className="hero-actions">
                 <a className="button button-dark" href={waLink()} target="_blank" rel="noreferrer">Agendar primeira conversa <Icon name="arrow" size={18} /></a>
                 <button className="inline-link" onClick={() => scrollTo('#sobre')}>Conheça meu trabalho <Icon name="arrowDown" size={16} /></button>
@@ -120,7 +120,10 @@ function App() {
             <div className="hero-art" aria-label="Foto de Marcos Calgaro">
               <div className="art-ring art-ring-one" /><div className="art-ring art-ring-two" />
               <div className="art-card">
-                <img src="/profile-marcos.jpg" alt="Marcos Calgaro, psicólogo clínico" />
+                <picture>
+                  <source srcSet="/profile-marcos.webp" type="image/webp" />
+                  <img src="/profile-marcos-optimized.jpg" alt="Marcos Calgaro, psicólogo clínico" width="857" height="687" fetchPriority="high" decoding="async" />
+                </picture>
                 <span className="art-caption">cuidado · presença · escuta</span>
               </div>
               <div className="art-note"><span>01</span><strong>Escuta atenta</strong><small>sem pressa, sem julgamentos</small></div>
