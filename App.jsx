@@ -160,7 +160,7 @@ function App() {
           <div className="container about-layout">
             <div className="about-visual">
               <div className="about-logo-frame">
-                <img src="/brain-cutout.png" alt="Ilustração de cérebro" />
+                <img src="/brain-cutout.webp" alt="Ilustração de cérebro" width="1000" height="792" loading="lazy" decoding="async" />
                 <div className="atom-orbits" aria-hidden="true">
                   <span className="atom-orbit atom-orbit-one"><i /></span>
                   <span className="atom-orbit atom-orbit-two"><i /></span>
