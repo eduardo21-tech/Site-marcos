@@ -127,7 +127,6 @@ function App() {
                 <span className="art-caption">cuidado · presença · escuta</span>
               </div>
               <div className="art-note"><span>01</span><strong>Escuta atenta</strong><small>sem pressa, sem julgamentos</small></div>
-              <div className="art-stamp"><b>MC</b><span>Psicologia<br />Clínica</span></div>
             </div>
           </div>
           <div className="container hero-bottom"><span>Um passo de cada vez</span><span>↓</span></div>
