@@ -27,7 +27,8 @@ button { border: 0; cursor: pointer; }
 .announcement i { width: 5px; height: 5px; border-radius: 50%; display: inline-block; background: var(--sand); }
 .announcement a { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; }
 
-.header { background: rgba(255,253,248,.94); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(16px); }
+.header { background: rgba(255,253,248,.64); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(20px) saturate(1.15); }
+@supports (-webkit-backdrop-filter: blur(1px)) { .header { -webkit-backdrop-filter: blur(20px) saturate(1.15); } }
 .nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 12px; }
 .brand-mark { width: 48px; height: 48px; display: grid; place-items: center; position: relative; overflow: hidden; border-radius: 50%; }
