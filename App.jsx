@@ -158,7 +158,17 @@ function App() {
 
         <section className="about-section" id="sobre">
           <div className="container about-layout">
-            <div className="about-visual"><span className="about-label">PSICOLOGIA<br />CLÍNICA</span><div className="atom-orbits" aria-hidden="true"><span className="atom-orbit atom-orbit-one"><i /></span><span className="atom-orbit atom-orbit-two"><i /></span><span className="atom-orbit atom-orbit-three"><i /></span></div><div className="about-logo-frame"><img src="/brain-mark.png" alt="Ilustração de cérebro da identidade visual" /></div><div className="quote">“<br /><strong>Um espaço de cuidado começa com uma escuta que respeita sua história.</strong></div></div>
+            <div className="about-visual">
+              <div className="about-logo-frame">
+                <img src="/brain-cutout.png" alt="Ilustração de cérebro" />
+                <div className="atom-orbits" aria-hidden="true">
+                  <span className="atom-orbit atom-orbit-one"><i /></span>
+                  <span className="atom-orbit atom-orbit-two"><i /></span>
+                  <span className="atom-orbit atom-orbit-three"><i /></span>
+                </div>
+              </div>
+              <div className="quote">“<br /><strong>Um espaço de cuidado começa com uma escuta que respeita sua história.</strong></div>
+            </div>
             <div className="about-copy"><p className="kicker"><span /> Sobre o profissional</p><h2>Prazer, sou <em>Marcos.</em></h2><p className="lead">Sou psicólogo clínico e acredito em uma prática acolhedora, ética e fundamentada em conhecimento científico.</p><p>Meu trabalho busca oferecer um espaço seguro para que cada pessoa possa compreender suas experiências, olhar para suas dificuldades e construir, no seu ritmo, novas possibilidades.</p><div className="credentials"><span><b>Psicólogo Clínico</b><small>CRP 07/40338</small></span><span><b>Pós-graduação</b><small>Psicologia Clínica Baseada em Evidências</small></span><span><b>Pós-graduação</b><small>Neuropsicologia</small></span></div><a className="text-button" href={waLink()} target="_blank" rel="noreferrer">Entre em contato <Icon name="arrow" size={18} /></a></div>
           </div>
         </section>
