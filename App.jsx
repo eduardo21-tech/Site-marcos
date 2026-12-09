@@ -6,8 +6,6 @@ const INSTAGRAM_URL = 'https://www.instagram.com/psimarcoscalgaro/';
 const EMAIL = 'marcos.calgaropsi@gmail.com';
 const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=R.+Marechal+Floriano%2C+642%2C+Vacaria%2C+RS';
 
-const waLink = (message = 'Olá, Marcos! Gostaria de saber mais sobre o atendimento psicológico.') =>
-  `${WHATSAPP_BASE}?text=${encodeURIComponent(message)}`;
 
 function Icon({ name, size = 20, strokeWidth = 1.7 }) {
   const common = {
@@ -69,8 +67,7 @@ function App() {
   };
   const submitForm = (event) => {
     event.preventDefault();
-    const text = `Olá, Marcos! Meu nome é ${form.name}. ${form.message}${form.contact ? ` Meu contato é ${form.contact}.` : ''}`;
-    window.location.href = waLink(text);
+    window.location.href = WHATSAPP_BASE;
   };
 
   return (
@@ -78,7 +75,7 @@ function App() {
       <div className="announcement">
         <div className="container announcement-inner">
           <span><i /> Atendimento presencial em Vacaria/RS e online</span>
-          <a href={waLink()} target="_blank" rel="noreferrer">Vamos conversar <Icon name="arrow" size={15} /></a>
+          <a href={WHATSAPP_BASE} target="_blank" rel="noreferrer">Vamos conversar <Icon name="arrow" size={15} /></a>
         </div>
       </div>
 
@@ -96,7 +93,7 @@ function App() {
             <a href="#atuacao" onClick={closeMenu}>Atuação</a>
             <a href="#processo" onClick={closeMenu}>Processo</a>
             <a href="#duvidas" onClick={closeMenu}>Dúvidas</a>
-            <a className="nav-button" href={waLink()} target="_blank" rel="noreferrer" onClick={closeMenu}>Agendar conversa <Icon name="arrow" size={16} /></a>
+            <a className="nav-button" href={WHATSAPP_BASE} target="_blank" rel="noreferrer" onClick={closeMenu}>Agendar conversa <Icon name="arrow" size={16} /></a>
           </nav>
         </div>
       </header>
@@ -112,7 +109,7 @@ function App() {
               <h1>Um lugar para voltar a <em>si.</em></h1>
               <p className="hero-intro">Atendimento psicológico presencial em Vacaria/RS e online. A terapia pode ser um espaço de pausa, compreensão e movimento — um encontro cuidadoso com o que você sente e com os caminhos que deseja construir.</p>
               <div className="hero-actions">
-                <a className="button button-dark" href={waLink()} target="_blank" rel="noreferrer">Agendar primeira conversa <Icon name="arrow" size={18} /></a>
+                <a className="button button-dark" href={WHATSAPP_BASE} target="_blank" rel="noreferrer">Agendar primeira conversa <Icon name="arrow" size={18} /></a>
                 <button className="inline-link" onClick={() => scrollTo('#sobre')}>Conheça meu trabalho <Icon name="arrowDown" size={16} /></button>
               </div>
               <div className="hero-proof"><span><Icon name="check" size={15} /> Prática acolhedora</span><span><Icon name="check" size={15} /> Baseada em evidências</span></div>
@@ -150,7 +147,7 @@ function App() {
               {focusAreas.map((area) => <article className="focus-card" key={area.number}>
                 <div className="card-top"><span>{area.number}</span><small>{area.note}</small></div>
                 <h3>{area.title}</h3><p>{area.text}</p>
-                <a href={waLink(`Olá, Marcos! Gostaria de conversar sobre ${area.title.toLowerCase()}.`)} target="_blank" rel="noreferrer">Conversar sobre isso <Icon name="arrow" size={16} /></a>
+                <a href={WHATSAPP_BASE} target="_blank" rel="noreferrer">Conversar sobre isso <Icon name="arrow" size={16} /></a>
               </article>)}
             </div>
           </div>
@@ -169,7 +166,7 @@ function App() {
               </div>
               <div className="quote">“<br /><strong>Um espaço de cuidado começa com uma escuta que respeita sua história.</strong></div>
             </div>
-            <div className="about-copy"><p className="kicker"><span /> Sobre o profissional</p><h2>Prazer, sou <em>Marcos.</em></h2><p className="lead">Sou psicólogo clínico e acredito em uma prática acolhedora, ética e fundamentada em conhecimento científico.</p><p>Meu trabalho busca oferecer um espaço seguro para que cada pessoa possa compreender suas experiências, olhar para suas dificuldades e construir, no seu ritmo, novas possibilidades.</p><div className="credentials"><span><b>Psicólogo Clínico</b><small>CRP 07/40338</small></span><span><b>Pós-graduação</b><small>Psicologia Clínica Baseada em Evidências</small></span><span><b>Pós-graduação</b><small>Neuropsicologia</small></span></div><a className="text-button" href={waLink()} target="_blank" rel="noreferrer">Entre em contato <Icon name="arrow" size={18} /></a></div>
+            <div className="about-copy"><p className="kicker"><span /> Sobre o profissional</p><h2>Prazer, sou <em>Marcos.</em></h2><p className="lead">Sou psicólogo clínico e acredito em uma prática acolhedora, ética e fundamentada em conhecimento científico.</p><p>Meu trabalho busca oferecer um espaço seguro para que cada pessoa possa compreender suas experiências, olhar para suas dificuldades e construir, no seu ritmo, novas possibilidades.</p><div className="credentials"><span><b>Psicólogo Clínico</b><small>CRP 07/40338</small></span><span><b>Pós-graduação</b><small>Psicologia Clínica Baseada em Evidências</small></span><span><b>Pós-graduação</b><small>Neuropsicologia</small></span></div><a className="text-button" href={WHATSAPP_BASE} target="_blank" rel="noreferrer">Entre em contato <Icon name="arrow" size={18} /></a></div>
           </div>
         </section>
 
@@ -182,13 +179,13 @@ function App() {
         </section>
 
         <section className="faq-section" id="duvidas">
-          <div className="container faq-layout"><div className="faq-intro"><p className="kicker"><span /> Perguntas frequentes</p><h2>Ficou com alguma <em>dúvida?</em></h2><p>Reuni algumas respostas para ajudar você a entender melhor como funciona o atendimento.</p><a className="text-button" href={waLink()} target="_blank" rel="noreferrer">Falar pelo WhatsApp <Icon name="arrow" size={18} /></a></div><div className="faq-list">{faqs.map(([question, answer], index) => <div className={`faq-item ${openFaq === index ? 'open' : ''}`} key={question}><button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index}><span>{question}</span><Icon name={openFaq === index ? 'close' : 'plus'} size={18} /></button>{openFaq === index && <p>{answer}</p>}</div>)}</div></div>
+          <div className="container faq-layout"><div className="faq-intro"><p className="kicker"><span /> Perguntas frequentes</p><h2>Ficou com alguma <em>dúvida?</em></h2><p>Reuni algumas respostas para ajudar você a entender melhor como funciona o atendimento.</p><a className="text-button" href={WHATSAPP_BASE} target="_blank" rel="noreferrer">Falar pelo WhatsApp <Icon name="arrow" size={18} /></a></div><div className="faq-list">{faqs.map(([question, answer], index) => <div className={`faq-item ${openFaq === index ? 'open' : ''}`} key={question}><button onClick={() => setOpenFaq(openFaq === index ? -1 : index)} aria-expanded={openFaq === index}><span>{question}</span><Icon name={openFaq === index ? 'close' : 'plus'} size={18} /></button>{openFaq === index && <p>{answer}</p>}</div>)}</div></div>
         </section>
 
         <section className="contact-section" id="contato"><div className="container contact-layout"><div><p className="kicker light"><span /> Seu próximo passo</p><h2>Começar pode ser simplesmente uma <em>conversa.</em></h2><p>Se quiser saber mais sobre o atendimento, escreva. Vou responder com cuidado e clareza.</p><div className="contact-links"><a href={`mailto:${EMAIL}`}><Icon name="mail" size={18} /> {EMAIL}</a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><Icon name="instagram" size={18} /> @psimarcoscalgaro</a><a href={MAP_URL} target="_blank" rel="noreferrer"><Icon name="pin" size={18} /> Ver localização</a></div></div><form className="contact-form" onSubmit={submitForm}><label>Seu nome<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Como posso chamar você?" /></label><label>Como posso responder?<input value={form.contact} onChange={(e) => setForm({ ...form, contact: e.target.value })} placeholder="WhatsApp ou e-mail" /></label><label>Mensagem<textarea required value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Escreva brevemente o que gostaria de saber" rows="3" /></label><button className="button button-light" type="submit">Enviar pelo WhatsApp <Icon name="arrow" size={18} /></button></form></div></section>
       </main>
 
-      <footer className="footer"><div className="container footer-grid"><div><a className="brand footer-brand" href="#inicio"><span className="brand-text"><strong>Marcos Calgaro</strong><small>Psicólogo Clínico · CRP 07/40338</small></span></a><p>Psicoterapia com acolhimento,<br />ética e presença.</p></div><div><h4>Explore</h4><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#processo">Processo</a><a href="#duvidas">Dúvidas</a></div><div><h4>Contato</h4><a href={waLink()} target="_blank" rel="noreferrer"><Icon name="phone" size={15} /> (54) 99501-4334</a><a href="mailto:marcos.calgaropsi@gmail.com"><Icon name="mail" size={15} /> marcos.calgaropsi@gmail.com</a><a href={MAP_URL} target="_blank" rel="noreferrer"><Icon name="pin" size={15} /> Vacaria/RS · ver mapa</a></div></div><div className="container footer-bottom"><span>© 2026 Marcos Calgaro</span><span>Psicólogo Clínico · CRP 07/40338</span><a href="#inicio" aria-label="Voltar ao início"><Icon name="arrowUp" size={16} /></a></div></footer>
+      <footer className="footer"><div className="container footer-grid"><div><a className="brand footer-brand" href="#inicio"><span className="brand-text"><strong>Marcos Calgaro</strong><small>Psicólogo Clínico · CRP 07/40338</small></span></a><p>Psicoterapia com acolhimento,<br />ética e presença.</p></div><div><h4>Explore</h4><a href="#sobre">Sobre</a><a href="#atuacao">Atuação</a><a href="#processo">Processo</a><a href="#duvidas">Dúvidas</a></div><div><h4>Contato</h4><a href={WHATSAPP_BASE} target="_blank" rel="noreferrer"><Icon name="phone" size={15} /> (54) 99501-4334</a><a href="mailto:marcos.calgaropsi@gmail.com"><Icon name="mail" size={15} /> marcos.calgaropsi@gmail.com</a><a href={MAP_URL} target="_blank" rel="noreferrer"><Icon name="pin" size={15} /> Vacaria/RS · ver mapa</a></div></div><div className="container footer-bottom"><span>© 2026 Marcos Calgaro</span><span>Psicólogo Clínico · CRP 07/40338</span><a href="#inicio" aria-label="Voltar ao início"><Icon name="arrowUp" size={16} /></a></div></footer>
       <a className="floating-whatsapp" href={WHATSAPP_BASE} target="_blank" rel="noreferrer" aria-label="Falar com Marcos Calgaro pelo WhatsApp" title="Falar pelo WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.7 12.7 0 0 0 5 22.2L3.2 28.8l6.8-1.8A12.7 12.7 0 1 0 16 3.2Zm0 23.1a10.4 10.4 0 0 1-5.3-1.5l-.4-.2-4 .9 1-3.9-.3-.4A10.4 10.4 0 1 1 16 26.3Zm5.7-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.4-3.8-3.2-.3-.5.3-.5.8-1.6.1-.2.1-.4 0-.6-.1-.2-.7-1.8-1-2.4-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.5.2-1.7-.1-.1-.3-.2-.5-.3Z" /></svg></a>
     </div>
   );
